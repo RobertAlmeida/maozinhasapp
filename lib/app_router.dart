@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maozinhas_app/models/task.dart';
-import 'package:maozinhas_app/models/reward.dart';
-import 'package:maozinhas_app/ui/screens/splash_screen.dart';
-import 'package:maozinhas_app/ui/screens/parent_auth_screen.dart';
-import 'package:maozinhas_app/ui/screens/child_registration_screen.dart';
-import 'package:maozinhas_app/ui/screens/parent_home_screen.dart';
-import 'package:maozinhas_app/ui/screens/create_task_screen.dart';
-import 'package:maozinhas_app/ui/screens/create_reward_screen.dart';
-import 'package:maozinhas_app/ui/screens/kid_home_screen.dart';
-import 'package:maozinhas_app/ui/screens/confirm_task_screen.dart';
-import 'package:maozinhas_app/ui/screens/kid_rewards_screen.dart';
+import 'package:maozinhas/models/reward.dart';
+import 'package:maozinhas/models/task.dart';
+import 'package:maozinhas/ui/screens/child_registration_screen.dart';
+import 'package:maozinhas/ui/screens/confirm_task_screen.dart';
+import 'package:maozinhas/ui/screens/create_reward_screen.dart';
+import 'package:maozinhas/ui/screens/create_task_screen.dart';
+import 'package:maozinhas/ui/screens/kid_home_screen.dart';
+import 'package:maozinhas/ui/screens/kid_rewards_screen.dart';
+import 'package:maozinhas/ui/screens/parent_auth_screen.dart';
+import 'package:maozinhas/ui/screens/parent_home_screen.dart';
+import 'package:maozinhas/ui/screens/splash_screen.dart';
 
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',

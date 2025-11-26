@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maozinhas/app_constants.dart';
+import 'package:maozinhas/controllers/app_controller.dart';
+import 'package:maozinhas/models/task.dart';
+import 'package:maozinhas/ui/widgets/maozinhas_button.dart';
 import 'package:provider/provider.dart';
-import 'package:maozinhas_app/controllers/app_controller.dart';
-import 'package:maozinhas_app/models/task.dart';
-import 'package:maozinhas_app/app_constants.dart';
-import 'package:maozinhas_app/ui/widgets/maozinhas_button.dart';
 
 class CreateTaskScreen extends StatefulWidget {
   final Task? taskToEdit;

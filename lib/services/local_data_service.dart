@@ -1,8 +1,8 @@
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:maozinhas_app/models/child.dart';
-import 'package:maozinhas_app/models/task.dart';
-import 'package:maozinhas_app/models/reward.dart';
-import 'package:maozinhas_app/app_constants.dart';
+import 'package:maozinhas/models/child.dart';
+import 'package:maozinhas/models/task.dart';
+import 'package:maozinhas/models/reward.dart';
+import 'package:maozinhas/app_constants.dart';
 
 class LocalDataService {
   Future<void> init() async {

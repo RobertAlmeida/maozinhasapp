@@ -72,14 +72,14 @@ Para rodar o projeto, você precisará ter o Flutter SDK instalado em sua máqui
 ### 1. Clonar o Repositório
 
 ```bash
-# O código está na pasta maozinhas_app
+# O código está na pasta maozinhas
 # Você deve criar um projeto Flutter e substituir a pasta lib/ e pubspec.yaml
 # Ou, se preferir, crie a estrutura de pastas e arquivos manualmente.
 ```
 
 ### 2. Instalar Dependências
 
-Navegue até a pasta `maozinhas_app` e execute:
+Navegue até a pasta `maozinhas` e execute:
 
 ```bash
 flutter pub get

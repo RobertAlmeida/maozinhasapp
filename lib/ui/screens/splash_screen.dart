@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maozinhas/controllers/app_controller.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
 import 'package:provider/provider.dart';
-import 'package:maozinhas_app/controllers/app_controller.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -21,6 +21,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> _initializeApp() async {
     final controller = Provider.of<AppController>(context, listen: false);
     await controller.initialize();
+
 
     // Simulate a minimum splash screen duration
     await Future.delayed(const Duration(seconds: 2));
@@ -43,6 +44,28 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            // Imagem com animação de fade-in
+            TweenAnimationBuilder<double>(
+              tween: Tween<double>(begin: 0.0, end: 1.0),
+              duration: const Duration(milliseconds: 1500),
+              builder: (context, opacity, child) {
+                return Opacity(
+                  opacity: opacity,
+                  child: SizedBox(
+                    width: 150,
+                    height: 150,
+                    child: Image.asset(
+                      'assets/images/playstore.png',
+                      fit: BoxFit.contain,
+                    ),
+                  ),
+                );
+              },
+            ),
+
+            const SizedBox(height: 20),
+
+            // Título Mãozinhas com fade-in
             TweenAnimationBuilder<double>(
               tween: Tween<double>(begin: 0.0, end: 1.0),
               duration: const Duration(milliseconds: 1500),
@@ -59,6 +82,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 );
               },
             ),
+
             const SizedBox(height: 20),
             const CircularProgressIndicator(
               valueColor: AlwaysStoppedAnimation<Color>(AppColors.primaryBlue),

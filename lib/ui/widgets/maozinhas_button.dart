@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
 
 class MaozinhasButton extends StatelessWidget {
   final String text;

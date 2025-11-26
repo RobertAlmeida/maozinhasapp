@@ -2,10 +2,10 @@
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maozinhas_app/controllers/app_controller.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
-import 'package:maozinhas_app/ui/widgets/app_utils.dart';
-import 'package:maozinhas_app/ui/widgets/maozinhas_button.dart';
+import 'package:maozinhas/controllers/app_controller.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/widgets/app_utils.dart';
+import 'package:maozinhas/ui/widgets/maozinhas_button.dart';
 import 'package:provider/provider.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -29,21 +29,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
     Colors.purple,
   ];
 
-  @override
+@override
   void initState() {
     super.initState();
-    final child = Provider.of<AppController>(context, listen: false).currentChild;
+    final child =
+        Provider.of<AppController>(context, listen: false).currentChild;
+
     _name = child?.name ?? '';
     _age = child?.age ?? 5;
-    _selectedColor = child?.avatarColor.substring(4) ?? AppColors.primaryBlue.value.toRadixString(16);
+
+    // Avatar seguro
+    if (child?.avatarColor != null && child!.avatarColor.length >= 10) {
+      // remove o "0xFF"
+      _selectedColor = child.avatarColor.substring(4);
+    } else {
+      // fallback seguro
+      _selectedColor = AppColors.primaryBlue.value.toRadixString(16);
+    }
   }
+
 
   void _saveProfile() async {
     if (_formKey.currentState!.validate()) {
       _formKey.currentState!.save();
 
       final controller = Provider.of<AppController>(context, listen: false);
-      await controller.updateChildProfile(_name, _age, '0xFF$_selectedColor');
+
+      final avatar = '0xFF$_selectedColor';
+
+      await controller.updateChildProfile(
+        _name,
+        _age,
+        avatar,
+      );
 
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -63,7 +81,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text('Editar Perfil da Criança', style: theme.textTheme.headlineSmall),
+          Text('Editar Perfil da Criança',
+              style: theme.textTheme.headlineSmall),
           const SizedBox(height: 20),
           Center(
             child: AppUtils.mascote(
@@ -79,7 +98,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 TextFormField(
                   initialValue: _name,
-                  decoration: const InputDecoration(labelText: 'Nome da criança'),
+                  decoration:
+                      const InputDecoration(labelText: 'Nome da criança'),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
                       return 'O nome é obrigatório.';
@@ -94,7 +114,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   keyboardType: TextInputType.number,
                   decoration: const InputDecoration(labelText: 'Idade'),
                   validator: (value) {
-                    if (value == null || int.tryParse(value) == null || int.parse(value) <= 0) {
+                    if (value == null ||
+                        int.tryParse(value) == null ||
+                        int.parse(value) <= 0) {
                       return 'Idade inválida.';
                     }
                     return null;
@@ -127,7 +149,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           color: color,
                           shape: BoxShape.circle,
                           border: isSelected
-                              ? Border.all(color: AppColors.textDarkGray, width: 3)
+                              ? Border.all(
+                                  color: AppColors.textDarkGray, width: 3)
                               : null,
                         ),
                       ),
@@ -176,7 +199,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 context: context,
                 applicationName: 'Mãozinhas',
                 applicationVersion: '1.0.0',
-                applicationLegalese: '© 2023 Mãozinhas. Todos os direitos reservados.',
+                applicationLegalese:
+                    '© 2023 Mãozinhas. Todos os direitos reservados.',
               );
             },
           ),

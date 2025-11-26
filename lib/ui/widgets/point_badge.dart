@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
 
 class PointBadge extends StatelessWidget {
   final int points;

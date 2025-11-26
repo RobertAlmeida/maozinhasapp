@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
-import 'package:maozinhas_app/ui/widgets/maozinhas_button.dart';
+import 'package:maozinhas/controllers/app_controller.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/widgets/maozinhas_button.dart';
+import 'package:provider/provider.dart';
 
 class ParentAuthScreen extends StatefulWidget {
   const ParentAuthScreen({super.key});
@@ -15,6 +17,7 @@ class _ParentAuthScreenState extends State<ParentAuthScreen> {
   String _email = '';
   String _password = '';
   bool _isLogin = true;
+  bool _isNewUser = false;
 
   void _submit() {
     if (_formKey.currentState!.validate()) {
@@ -30,9 +33,19 @@ class _ParentAuthScreenState extends State<ParentAuthScreen> {
     }
   }
 
+  void _back() {
+    context.go('/kid-home');
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final controller = Provider.of<AppController>(context, listen: false);
+
+    if (controller.currentChild != null) {
+      _isNewUser = true;
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: Text(_isLogin ? 'Entrar' : 'Criar Conta'),
@@ -88,7 +101,14 @@ class _ParentAuthScreenState extends State<ParentAuthScreen> {
                   text: _isLogin ? 'Entrar' : 'Criar Conta',
                   onPressed: _submit,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 40),
+                if (_isNewUser = false) ...[
+                  MaozinhasButton(
+                    text: "Voltar",
+                    onPressed: _back,
+                  ),
+                  const SizedBox(height: 20),
+                ],
                 TextButton(
                   onPressed: () {
                     setState(() {
@@ -96,7 +116,9 @@ class _ParentAuthScreenState extends State<ParentAuthScreen> {
                     });
                   },
                   child: Text(
-                    _isLogin ? 'Não tem conta? Crie uma!' : 'Já tem conta? Faça login!',
+                    _isLogin
+                        ? 'Não tem conta? Crie uma!'
+                        : 'Já tem conta? Faça login!',
                     style: theme.textTheme.bodyLarge?.copyWith(
                       color: AppColors.primaryBlue,
                       fontWeight: FontWeight.bold,

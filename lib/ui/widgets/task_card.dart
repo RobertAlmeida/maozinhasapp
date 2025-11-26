@@ -1,9 +1,9 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
-import 'package:maozinhas_app/models/task.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
-import 'package:maozinhas_app/ui/widgets/point_badge.dart';
+import 'package:maozinhas/models/task.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/widgets/point_badge.dart';
 
 class TaskCard extends StatelessWidget {
   final Task task;

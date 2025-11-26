@@ -1,4 +1,4 @@
-package com.example.maozinhas_app
+package com.example.maozinhas
 
 import io.flutter.embedding.android.FlutterActivity
 

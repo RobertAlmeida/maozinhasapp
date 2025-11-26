@@ -1,4 +1,4 @@
-name: maozinhas_app
+name: maozinhas
 description: A gamification system for children to develop routine, autonomy, and focus.
 publish_to: 'none'
 
@@ -38,6 +38,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-  # assets:
-  #   - assets/images/
-  #   - assets/icons/
+  assets:
+    - assets/images/playstore.png
+    # - assets/icons/

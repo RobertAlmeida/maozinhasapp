@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:maozinhas/controllers/app_controller.dart';
+import 'package:maozinhas/models/task.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/widgets/app_utils.dart';
+import 'package:maozinhas/ui/widgets/task_card.dart';
 import 'package:provider/provider.dart';
-import 'package:maozinhas_app/controllers/app_controller.dart';
-import 'package:maozinhas_app/models/task.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
-import 'package:maozinhas_app/ui/widgets/task_card.dart';
-import 'package:maozinhas_app/ui/widgets/app_utils.dart';
 
 class KidHomeScreen extends StatelessWidget {
   const KidHomeScreen({super.key});

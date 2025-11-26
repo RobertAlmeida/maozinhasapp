@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:maozinhas_app/ui/screens/progress_dashboard_screen.dart';
-import 'package:maozinhas_app/ui/screens/reward_list_screen.dart';
-import 'package:maozinhas_app/ui/screens/settings_screen.dart';
-import 'package:maozinhas_app/ui/screens/task_list_screen.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/screens/progress_dashboard_screen.dart';
+import 'package:maozinhas/ui/screens/reward_list_screen.dart';
+import 'package:maozinhas/ui/screens/settings_screen.dart';
+import 'package:maozinhas/ui/screens/task_list_screen.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
 
 class ParentHomeScreen extends StatefulWidget {
   const ParentHomeScreen({super.key});
@@ -34,7 +34,18 @@ class _ParentHomeScreenState extends State<ParentHomeScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Mãozinhas - Responsável'),
-        automaticallyImplyLeading: false, // Hide back button on home screen
+        automaticallyImplyLeading: true, // Hide back button on home screen
+        leading: Builder(
+          builder: (BuildContext context) {
+            return IconButton(
+              icon: const Icon(Icons.logout),
+              onPressed: () {
+                context.go('/kid-home');
+              },
+              tooltip: MaterialLocalizations.of(context).openAppDrawerTooltip,
+            );
+          },
+        ),
       ),
       body: _widgetOptions.elementAt(_selectedIndex),
       bottomNavigationBar: BottomNavigationBar(

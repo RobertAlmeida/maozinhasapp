@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:maozinhas_app/controllers/mock_data.dart';
-import 'package:maozinhas_app/models/child.dart';
-import 'package:maozinhas_app/models/reward.dart';
-import 'package:maozinhas_app/models/task.dart';
-import 'package:maozinhas_app/services/local_data_service.dart';
+import 'package:maozinhas/models/child.dart';
+import 'package:maozinhas/models/reward.dart';
+import 'package:maozinhas/models/task.dart';
+import 'package:maozinhas/services/local_data_service.dart';
 
 class AppController extends ChangeNotifier {
   final LocalDataService _dataService = LocalDataService();
@@ -28,32 +27,15 @@ class AppController extends ChangeNotifier {
   Future<void> _loadData() async {
     // Load child data
     final children = _dataService.getChildren();
-    if (children.isEmpty) {
-      // Use mock data if no child is found (simulating first-time setup)
-      await _dataService.saveChild(mockChild);
-      _currentChild = mockChild;
-    } else {
-      // For MVP, just use the first child found
-      _currentChild = children.first;
-    }
 
+    if (children.isNotEmpty) {
+      _currentChild = children.first;
+    } else {
+      _currentChild = null;
+    }
     // Load tasks and rewards
     _tasks = _dataService.getTasks();
     _rewards = _dataService.getRewards();
-
-    if (_tasks.isEmpty) {
-      for (var task in mockTasks) {
-        await _dataService.saveTask(task);
-      }
-      _tasks = mockTasks;
-    }
-
-    if (_rewards.isEmpty) {
-      for (var reward in mockRewards) {
-        await _dataService.saveReward(reward);
-      }
-      _rewards = mockRewards;
-    }
 
     _resetDailyTasks();
     notifyListeners();
@@ -133,8 +115,6 @@ class AppController extends ChangeNotifier {
     return true;
   }
 
-  // --- Child/Parent Operations (Mocked) ---
-
   // Mocked login/child selection for MVP
   Future<void> selectChild(Child child) async {
     _currentChild = child;
@@ -144,18 +124,34 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
-
   Future<void> saveChild(Child child) async {
     await _dataService.saveChild(child);
     // No need to update _currentChild here, as it's handled by selectChild in the calling screen
     notifyListeners();
   }
 
-  Future<void> updateChildProfile(String name, int age, String avatarColor) async {
-    if (_currentChild == null) return;
-    _currentChild!.name = name;
-    _currentChild!.age = age;
-    _currentChild!.avatarColor = avatarColor;
+  Future<void> updateChildProfile(
+      String name, int age, String avatarColor) async {
+    if (_currentChild == null) {
+      final newChild = Child(
+        id: DateTime.now().millisecondsSinceEpoch.toString(),
+        name: name,
+        age: age,
+        avatarColor: avatarColor,
+        points: 0,
+      );
+
+      await _dataService.saveChild(newChild);
+      _currentChild = newChild;
+      notifyListeners();
+      return;
+    }
+
+    _currentChild!
+      ..name = name
+      ..age = age
+      ..avatarColor = avatarColor;
+
     await _dataService.saveChild(_currentChild!);
     notifyListeners();
   }

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:maozinhas_app/controllers/app_controller.dart';
-import 'package:maozinhas_app/models/reward.dart';
-import 'package:maozinhas_app/ui/widgets/maozinhas_button.dart';
+import 'package:maozinhas/controllers/app_controller.dart';
+import 'package:maozinhas/models/reward.dart';
+import 'package:maozinhas/ui/widgets/maozinhas_button.dart';
 
 class CreateRewardScreen extends StatefulWidget {
   final Reward? rewardToEdit;

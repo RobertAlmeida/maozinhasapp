@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:maozinhas_app/models/reward.dart';
-import 'package:maozinhas_app/ui/theme/app_colors.dart';
-import 'package:maozinhas_app/ui/widgets/point_badge.dart';
+import 'package:maozinhas/models/reward.dart';
+import 'package:maozinhas/ui/theme/app_colors.dart';
+import 'package:maozinhas/ui/widgets/point_badge.dart';
 
 class RewardCard extends StatelessWidget {
   final Reward reward;
